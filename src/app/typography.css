@@ -1,0 +1,175 @@
+/* Imperial typography — licensed, self-hosted Latin WOFF2 faces.
+   Browsers fetch only the faces that are actually used; no external requests.
+   The two derived families honor the upstream OFL reserved font names. */
+@font-face { font-family:"House Monument"; src:url("/assets/fonts/cinzel-decorative.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Cinzel"; src:url("/assets/fonts/cinzel.woff2") format("woff2"); font-style:normal; font-weight:400 900; font-display:swap; }
+@font-face { font-family:"IM Fell English"; src:url("/assets/fonts/im-fell-english.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"IM Fell English"; src:url("/assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-style:italic; font-weight:400; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("/assets/fonts/cormorant-garamond.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("/assets/fonts/cormorant-garamond-medium.woff2") format("woff2"); font-style:normal; font-weight:500; font-display:swap; }
+@font-face { font-family:"Cormorant Garamond"; src:url("/assets/fonts/cormorant-garamond-italic.woff2") format("woff2"); font-style:italic; font-weight:400; font-display:swap; }
+@font-face { font-family:"House Inscription"; src:url("/assets/fonts/uncial-antiqua.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Pinyon Script"; src:url("/assets/fonts/pinyon-script.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"JetBrains Mono"; src:url("/assets/fonts/jetbrains-mono.woff2") format("woff2"); font-style:normal; font-weight:100 800; font-display:swap; }
+
+:root {
+  --letter-gold: 0 -1px 0 #37230e, 0 1px 0 #fff1c25c, 0 2px 1px #2e1c0c, 0 5px 16px #090604a6;
+  --letter-stone: 0 -1px 0 #22180d, 0 1px 0 #f5e2b24d, 0 3px 8px #0806049c;
+  --letter-ink: 0 .5px 0 #79532d36, 0 1px 0 #fff2cf55;
+}
+
+/* Monumental capitals, against carved masonry and gilded architectural plates. */
+.entrance-content h1,.decree-label h1,.gallery-threshold h2 {
+  font-family:var(--font-monument); font-weight:400; font-style:normal;
+  letter-spacing:.015em; line-height:1.1; text-shadow:var(--letter-gold);
+  color:#f0ddb3;
+}
+.entrance-content h1 { font-size:clamp(34px,5.1vw,78px); }
+.entrance-content h1 span { font-size:.86em; letter-spacing:.09em; }
+.decree-label h1 { font-size:clamp(27px,3.1vw,43px); }
+.gallery-threshold h2 { font-size:clamp(42px,6.5vw,94px); }
+.gallery-threshold h2 span { font-size:.95em; color:#e9cd98; letter-spacing:.02em; }
+.gallery-secondary-heading h3 { font-family:var(--font-monument); font-size:clamp(26px,3.25vw,44px); line-height:1.18; text-shadow:var(--letter-stone); }
+
+/* Incised and burnished labels. Preserve small-control spacing and focus behavior. */
+.text-button,.house-lockup>span,.header-chapter,.enter-button,.entrance-edition,
+.entrance-eyebrow,.entrance-caption,.entrance-bottom,.chapter-index,.decree-guide,
+.gallery-threshold-index,.gallery-kicker,.gallery-threshold-caption,.gallery-enter-link,
+.exhibit-object-label,.exhibit-plaque-index,.explore-exhibit,.case-study-toolbar,
+.case-close,.case-back,.case-repo,.case-full-page,.gallery-end,.case-page-footer {
+  font-family:var(--font-display); font-weight:600; letter-spacing:.09em;
+}
+.house-lockup>span { font-weight:500; letter-spacing:.075em; }
+.house-lockup b { font-weight:600; letter-spacing:.095em; }
+.entrance-eyebrow,.entrance-edition,.entrance-caption,.entrance-bottom,
+.chapter-index,.gallery-threshold-caption,.gallery-threshold-index,.gallery-kicker,
+.exhibit-object-label,.exhibit-plaque-index { text-shadow:var(--letter-stone); }
+.enter-button,.gallery-enter-link,.explore-exhibit,.case-repo,.case-full-page { text-shadow:var(--letter-gold); }
+.enter-button,.explore-exhibit,.gallery-enter-link { font-size:11px; }
+.case-close { font-size:11px; }
+.case-close span { font-family:var(--font-sans); }
+.gallery-index a { font-weight:500; text-shadow:var(--letter-gold); }
+.entrance-content .entrance-eyebrow { font-size:10px; letter-spacing:.13em; }
+.entrance-caption,.entrance-bottom { letter-spacing:.11em; }
+.entrance-edition,.chapter-index,.gallery-threshold-index { letter-spacing:.16em; }
+
+/* Latin is deliberately limited to short inscriptions, never body copy. */
+.latin-inscription { display:inline-flex; flex-direction:column; align-items:center; gap:3px; text-align:center; max-width:100%; text-transform:none; letter-spacing:normal; }
+.latin-inscription .latin-text { font:400 16px/1.3 var(--font-inscription); text-shadow:var(--letter-gold); }
+.latin-inscription .latin-translation { font:500 15px/1.15 var(--font-editorial); color:inherit; letter-spacing:.015em; text-shadow:none; }
+.entrance-motto { margin:5px 0 24px; }
+.entrance-motto .latin-text { font-size:17px; }
+.entrance-motto .latin-translation { color:#efe0c5; }
+.gallery-catalog>p.gallery-catalog-inscription { margin:-6px 0 20px; color:#d1b37e; }
+.gallery-catalog-inscription .latin-text { font-size:20px; }
+.gallery-end .latin-inscription { margin-bottom:3px; }
+.palace-footer .latin-inscription { color:#e0c79c; }
+.palace-footer .latin-inscription .latin-translation { font-family:var(--font-editorial); font-size:14px; letter-spacing:normal; }
+
+/* Manuscript lettering stays real text. A shallow letterpress shadow reads
+   as aged ink rather than a shiny bevel on the paper surface. */
+.manuscript { font-family:var(--font-manuscript); }
+.manuscript h2 { font-family:var(--font-manuscript); font-size:clamp(35px,4vw,46px); letter-spacing:.01em; text-shadow:var(--letter-ink); }
+.manuscript-kicker,.manuscript-roles,.signature-line { font-family:var(--font-display); font-weight:600; letter-spacing:.065em; }
+.manuscript-kicker { font-size:10px; }
+.manuscript-roles { font-size:9px; color:#68452b; }
+.manuscript-body { font:400 17px/1.39 var(--font-manuscript); color:#38261c; text-shadow:var(--letter-ink); }
+.dropcap::first-letter { font:400 47px/.88 var(--font-manuscript); color:#792e23; }
+.manuscript-tagline { font:italic 19px/1.25 var(--font-manuscript); color:#702e29; }
+.manuscript-motto { margin:1px 0 8px; color:#6c4629; }
+.manuscript-motto .latin-text { font:italic 16px/1.25 var(--font-manuscript); text-shadow:var(--letter-ink); }
+.manuscript-motto .latin-translation { font:400 13px/1.1 var(--font-manuscript); }
+.manuscript-motto .latin-inscription { gap:2px; }
+.signature { font:400 34px/.99 var(--font-signature); color:#4b2c1f; text-shadow:var(--letter-ink); }
+.signature-line { font-size:9px; }
+
+/* Readable catalogue and technical manuscripts. */
+.exhibit-plaque h3,.case-study-intro h1,.case-study-intro h2 {
+  font-family:var(--font-display); font-weight:400; line-height:1.12;
+  letter-spacing:0; overflow-wrap:anywhere; text-shadow:var(--letter-stone);
+}
+.exhibit-plaque h3 { font-size:clamp(32px,3.6vw,57px); }
+.gallery-exhibit--featured .exhibit-plaque h3 { font-size:clamp(38px,4.35vw,69px); }
+.gallery-exhibit--compact .exhibit-plaque h3 { font-size:clamp(27px,2.7vw,43px); }
+.case-study-intro h1,.case-study-intro h2 { font-size:clamp(29px,3.7vw,53px); }
+.exhibit-description,.case-study-intro>p:not(.gallery-kicker):not(.case-study-motto):not(.case-study-distinction),
+.case-study-section>p:not(.case-section-number):not(.diagram-note):not(.case-study-disclaimer) {
+  font-family:var(--font-editorial); font-weight:500; font-size:20px; line-height:1.45;
+}
+.gallery-exhibit--compact .exhibit-description { font-size:19px; }
+.case-study-section h2,.case-study-section h3 {
+  font-family:var(--font-display); font-size:clamp(24px,2.8vw,35px); line-height:1.2;
+  color:#533621; text-shadow:var(--letter-ink); overflow-wrap:anywhere;
+}
+.case-section-number,.diagram-overline,.schema-note h4 { font-family:var(--font-display); font-weight:600; letter-spacing:.09em; color:#72512c; }
+
+/* Monospaced registers and specifications; technical prose remains readable. */
+.exhibit-tech,.metric-name,.metric-note,.research-metric strong,.architecture-step,
+.schema-entities code,.case-stack span,.topology-node,.topology-router,.topology-switch,.topology-trunk-label {
+  font-family:var(--font-mono);
+}
+.exhibit-tech { font-size:10px; overflow-wrap:anywhere; }
+.research-metric strong { font-size:clamp(30px,3.1vw,42px); letter-spacing:-.045em; }
+.metric-name { font-size:10px; letter-spacing:0; }
+.metric-note { font-size:10px; }
+.case-stack span { font-weight:500; overflow-wrap:anywhere; }
+code,pre,kbd,samp { font-family:var(--font-mono); }
+
+@media (max-width:760px) {
+  .entrance-content h1 { font-size:clamp(29px,8.3vw,48px); }
+  .entrance-content .entrance-eyebrow { font-size:9px; letter-spacing:.08em; }
+  .entrance-motto .latin-text { font-size:14px; }
+  .entrance-motto { margin-bottom:22px; }
+  .entrance-motto .latin-translation { font-size:14px; }
+  .palace-header .house-lockup>span,.palace-header .house-lockup b { letter-spacing:.03em; }
+  .gallery-chapter-nav,.palace-header>.text-button { letter-spacing:.025em; }
+  .decree-label h1 { font-size:clamp(25px,6.6vw,36px); }
+  .manuscript-body { font-size:17px; line-height:1.45; }
+  .manuscript h2 { font-size:34px; }
+  .manuscript-roles { font-size:8px; letter-spacing:.035em; }
+  .signature { font-size:32px; }
+  .gallery-threshold h2 { font-size:clamp(30px,8.2vw,49px); }
+  .gallery-secondary-heading h3 { font-size:clamp(24px,6vw,36px); }
+  .exhibit-plaque h3,.gallery-exhibit--featured .exhibit-plaque h3 { font-size:clamp(30px,8.5vw,43px); }
+  .gallery-exhibit--compact .exhibit-plaque h3 { font-size:29px; }
+  .case-study-intro h1,.case-study-intro h2 { font-size:clamp(26px,7.4vw,36px); }
+  .case-study-toolbar { font-size:9px; letter-spacing:.035em; }
+  .case-close { font-size:10px; letter-spacing:.045em; }
+  .research-metric strong { font-size:clamp(27px,8vw,34px); }
+  .exhibit-description,.case-study-section>p:not(.case-section-number):not(.diagram-note):not(.case-study-disclaimer) { font-size:19px; }
+}
+@media (max-height:700px) and (min-width:761px) {
+  .entrance-content h1 { font-size:clamp(32px,7.8vh,66px); }
+  .entrance-motto { margin-bottom:14px; }
+}
+
+/* Keep the focus affordance without detached square boxes on engraved links. */
+.text-button:focus-visible,.house-lockup:focus-visible {
+  outline:none; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px;
+}
+.enter-button:focus-visible { outline-offset:-3px; }
+
+/* Preserve the pinned unrolling experience on ordinary laptop-height screens.
+   Give the historic face a little more measure and trim ornamental whitespace
+   instead of squeezing the body text or changing the scroll physics. */
+@media (min-width:761px) and (min-height:701px) and (max-height:900px) {
+  .decree-content { width:min(100%,680px); }
+  .royal-scroll { max-width:636px; }
+  .manuscript { padding:21px 42px 22px; }
+  .manuscript-emblem { width:46px; height:46px; }
+  .manuscript h2 { font-size:40px; }
+  .manuscript-flourish { height:14px; margin-block:3px; }
+  .manuscript-flourish--bottom { margin-top:8px; }
+  .manuscript-tagline { margin-bottom:9px; }
+  .manuscript-body p { margin-bottom:7px; }
+  .manuscript-motto { margin-bottom:6px; }
+}
+
+.case-study-toolbar-label { min-width:0; }
+.case-study-toolbar-label i { flex-shrink:0; }
+.case-toolbar-number { white-space:nowrap; }
+@media (max-width:760px) {
+  .case-study-toolbar-label { flex-wrap:wrap; column-gap:5px; row-gap:2px; }
+  .case-toolbar-title { flex-basis:100%; }
+  .case-study-toolbar-label i { display:none; }
+}
