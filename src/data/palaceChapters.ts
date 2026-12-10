@@ -1,0 +1,18 @@
+export const palaceChapters = [
+  { numeral: "I", label: "About", anchor: "royal-decree", title: "The Royal Decree", description: "Identity & Introduction",
+    icon: "M4 3h12a3 3 0 0 1 3 3v12M7 3v15a3 3 0 0 0 3 3h10a2 2 0 0 0 0-4H10a2 2 0 0 1 0 4M7 8H5a2 2 0 0 1 0-4h2" },
+  { numeral: "II", label: "Projects", anchor: "hall-of-creations", title: "The Hall of Creations", description: "Engineering & Projects",
+    icon: "M3 9 12 4l9 5v2H3Zm3 2v8m4-8v8m4-8v8m4-8v8M3 19h18v2H3z" },
+  { numeral: "III", label: "Library", anchor: "royal-library", title: "The Royal Library", description: "Knowledge & Education",
+    icon: "M4 4v16M8 7v13m4-15v15m4-13 4 13" },
+  { numeral: "IV", label: "Research", anchor: "research-chamber", title: "The Chamber of Research", description: "Science & Discovery",
+    icon: "M9 3h3v4H9zM8 7h5v6H8zm1 6v2m3-2v2m2-5a6 6 0 0 1 1 12M3 22h18M6 18h8" },
+  { numeral: "V", label: "Honours", anchor: "hall-of-honours", title: "The Hall of Honours", description: "Achievements & Distinctions",
+    icon: "M18 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM8 13l-2 8 6-3 6 3-2-8" },
+  { numeral: "VI", label: "Arena", anchor: "arena-of-intellect", title: "The Arena of Intellect", description: "Algorithms & Competition",
+    icon: "M12 6a3 3 0 0 0-6 0 3 3 0 0 0-2 5 3.6 3.6 0 0 0 1 6 3.5 3.5 0 0 0 7 0V6Zm0 0a3 3 0 0 1 6 0 3 3 0 0 1 2 5 3.6 3.6 0 0 1-1 6 3.5 3.5 0 0 1-7 0M7 9a2 2 0 0 1 2 2m8-2a2 2 0 0 0-2 2M6 15a2 2 0 0 0 2-2m10 2a2 2 0 0 1-2-2" },
+  { numeral: "VII", label: "Garden", anchor: "beyond-the-palace", title: "Beyond the Palace", description: "Football & Personal Philosophy",
+    icon: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm4 5-2.5 5.5L8 16l2.5-5.5L16 8Z" },
+  { numeral: "VIII", label: "Contact", anchor: "royal-correspondence", title: "Royal Correspondence", description: "Contact & Collaboration",
+    icon: "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 2 9 7 9-7" },
+] as const;

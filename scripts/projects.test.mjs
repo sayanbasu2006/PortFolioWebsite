@@ -5,7 +5,11 @@ import ts from "typescript";
 
 const source = readFileSync(new URL("../src/data/projects.ts", import.meta.url),"utf8");
 const { outputText } = ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}});
-const {projects,getProject} = await import("data:text/javascript;base64,"+Buffer.from(outputText).toString("base64"));
+const evaluationSource=readFileSync(new URL("../src/data/researchEvaluation.ts", import.meta.url),"utf8");
+const evaluationJS=ts.transpileModule(evaluationSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const evaluationURL="data:text/javascript;base64,"+Buffer.from(evaluationJS).toString("base64");
+const projectJS=outputText.replace('"./researchEvaluation"',JSON.stringify(evaluationURL));
+const {projects,getProject} = await import("data:text/javascript;base64,"+Buffer.from(projectJS).toString("base64"));
 
 test("all six curated exhibits have unique stable slugs, real local artwork and case studies",()=>{
   assert.equal(projects.length,6);
@@ -25,7 +29,7 @@ test("all six curated exhibits have unique stable slugs, real local artwork and 
 
 test("CardioLens uses only the supplied held-out metrics and explicitly limits clinical use",()=>{
   const project=getProject("cardiolens-ai");
-  assert.deepEqual(project.metrics.map(m=>[m.value,m.fraction]),[["80.3%",.803],["0.895",.895]]);
+  assert.deepEqual(project.metrics.map(m=>[m.value,m.fraction]),[["80.33%",0.8032786885245902],["0.8918",0.8917748917748918]]);
   assert.match(project.results,/61 records/);
   assert.match(project.disclaimer,/not a clinical diagnostic tool/);
   assert.match(project.research,/Indian Council of Medical Research/);

@@ -6,8 +6,9 @@
 .gallery-chapter-nav a { color: #d7c4a0; transition: color .2s; }
 .gallery-chapter-nav a:hover { color: var(--candlelight); }
 .gallery-chapter-nav i { flex-shrink: 0; }
-.gallery-threshold { position: relative; min-height: max(690px, 86svh); display: grid; place-items: center; isolation: isolate; overflow: hidden; background: #21170f; }
-.gallery-threshold-image { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: 50% 53%; z-index: -3; }
+.gallery-threshold { position: relative; min-height: clamp(465px, 74svh, 780px); display: grid; place-items: center; isolation: isolate; overflow: hidden; background: #21170f; }
+.gallery-threshold-image { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -3; }
+.gallery-threshold-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
 .gallery-threshold-light { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg,#100e0c 0%,#100e0c24 16%,#100e0c00 37%,#100e0c54 72%,#100e0c 100%),radial-gradient(ellipse at 50% 48%,#0e0907bd 0%,#100c078c 26%,#100b0736 54%,#100c0740 100%); }
 .gallery-threshold-frame { position: absolute; inset: 24px clamp(24px,4vw,64px) 44px; border: 1px solid #d8b67b48; pointer-events: none; z-index: -1; }
 .gallery-threshold-frame::before,.gallery-threshold-frame::after { content:""; position:absolute; width: 42px; height: 42px; border-color:#c5a0598f; border-style:solid; }
@@ -25,16 +26,16 @@
 .gallery-enter-link:hover { background: #533a22; border-color: #e5c486; }
 .gallery-enter-link span { font: 19px var(--font-editorial); color: var(--candlelight); }
 .gallery-threshold-caption { position:absolute; bottom: 60px; inset-inline: clamp(42px,6vw,94px); display:flex; justify-content:space-between; font: 9px var(--font-sans); color:#d9c7ac; letter-spacing:.2em; text-transform:uppercase; }
-.gallery-threshold[data-inview="true"] .gallery-threshold-inner { animation: gallery-engrave 1.15s cubic-bezier(.16,.73,.25,1) both; }
+.gallery-threshold[data-inview="true"] .gallery-threshold-inner { animation: gallery-engrave .65s cubic-bezier(.16,.73,.25,1) both; }
 .gallery-threshold[data-inview="true"] .gallery-threshold-image { animation: gallery-approach 2.2s cubic-bezier(.16,.73,.25,1) both; }
-@keyframes gallery-engrave { from { opacity:0; transform:translateY(17px); filter:blur(3px); } to { opacity:1; transform:none; filter:none; } }
+@keyframes gallery-engrave { from { opacity:.65; transform:translateY(9px); } to { opacity:1; transform:none; } }
 @keyframes gallery-approach { from { transform:scale(1.045); } to { transform:scale(1); } }
 /* Architectural bays, rather than generic project cards. */
 .gallery-collection { position: relative; isolation: isolate; max-width: 1420px; margin: 0 auto; padding: 56px clamp(25px,6.6vw,110px) 82px; background: radial-gradient(ellipse at 50% 0%,#37291b55,transparent 32%),#100e0c; }
 .gallery-collection::before,.gallery-collection::after { content:"";position:absolute;inset-block:0; width:23px; z-index:-1; background:linear-gradient(90deg,#080706,#251e16 18%,#0d0a08 31%,#403123 50%,#1b1510 75%,#080706); opacity:.75; pointer-events:none; }
 .gallery-collection::before { left:0; }.gallery-collection::after { right:0; transform:scaleX(-1); }
 .gallery-catalog { text-align: center; margin: 0 auto 66px; }
-.gallery-catalog[data-inview="true"] { animation: gallery-engrave .9s ease both; }
+.gallery-catalog[data-inview="true"] { animation: gallery-engrave .45s ease both; }
 .gallery-catalog-flourish { display:block; width:170px; height:25px; margin:7px auto 0; color:var(--antique-gold); }
 .gallery-catalog>p { font:italic 24px/1.2 var(--font-editorial); color:#decdb0; margin:12px 0 22px; }
 .gallery-index { display:flex; align-items:center; justify-content:center; gap: 12px; }

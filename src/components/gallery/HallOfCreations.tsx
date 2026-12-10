@@ -1,11 +1,12 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/projects";
 import { GalleryEnvironment } from "./GalleryEnvironment";
 import { GalleryExhibit } from "./GalleryExhibit";
-import { ProjectCaseStudy } from "./ProjectCaseStudy";
 import { Flourish } from "@/components/ui/Flourish";
-import { LatinInscription } from "@/components/ui/LatinInscription";
+
+const ProjectCaseStudy = dynamic(() => import("./ProjectCaseStudy").then(module => module.ProjectCaseStudy), { ssr: false });
 
 export function HallOfCreations() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -64,24 +65,22 @@ export function HallOfCreations() {
     <GalleryEnvironment/>
     <div className="gallery-collection">
       <div id="gallery-catalog" className="gallery-catalog" data-gallery-reveal>
-        <span className="gallery-kicker">The private collection · MMXXVI</span>
+        <span className="gallery-kicker">Project index</span>
         <Flourish className="gallery-catalog-flourish"/>
-        <p>Six works in the pursuit of knowledge.</p>
-        <p className="gallery-catalog-inscription"><LatinInscription latin="Ars et scientia" english="Art and science"/></p>
         <nav className="gallery-index" aria-label="Exhibit index">
-          {projects.map(project => <a key={project.slug} href={`#exhibit-${project.slug}`} aria-label={`Exhibit ${project.numeral} — ${project.name}`}>{project.numeral}</a>)}
+          {projects.map((project, index) => <a key={project.slug} href={`#exhibit-${project.slug}`} aria-label={`Exhibit ${project.numeral} — ${project.name}`}><span aria-hidden="true">{project.numeral}</span><span>{["CardioLens","Sepsis","Contest system","Aeronet","Resume parser","Pathfinding"][index]}</span></a>)}
         </nav>
       </div>
       <GalleryExhibit project={projects[0]} onExplore={explore} featured/>
       <div className="gallery-bay-divider" aria-hidden="true"><span/><b>✦</b><span/></div>
       {projects.slice(1, 4).map((project, index) => <div className="gallery-bay" key={project.slug}><GalleryExhibit project={project} onExplore={explore} reversed={index % 2 === 0}/><div className="gallery-bay-divider" aria-hidden="true"><span/><b>✦</b><span/></div></div>)}
-      <div className="gallery-secondary-heading"><span className="gallery-kicker">The smaller collection</span><h3>Works of craft &amp; curiosity</h3></div>
+      <div className="gallery-secondary-heading"><span className="gallery-kicker">Exhibits V &amp; VI</span><h3>More projects</h3></div>
       <div className="gallery-secondary">
         {projects.slice(4).map(project => <GalleryExhibit project={project} key={project.slug} onExplore={explore} compact/>)}
       </div>
-      <div className="gallery-end"><Flourish className="gallery-end-flourish"/><LatinInscription latin="Ad maiora" english="Toward greater things"/><span>End of the collection <span aria-hidden="true">·</span> Chapter II</span><a href="#hall-of-creations">Return to the hall <span aria-hidden="true">↑</span></a></div>
+      <div className="gallery-end"><Flourish className="gallery-end-flourish"/><a href="#royal-library">III — The Royal Library <span aria-hidden="true">↓</span></a></div>
     </div>
-    {selected && <dialog className="exhibit-dialog" aria-labelledby="case-study-title" ref={modal} onClose={restoreGalleryFocus} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+    {selected && <dialog className="exhibit-dialog" aria-label={selected.name} ref={modal} onClose={restoreGalleryFocus} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="exhibit-dialog-shell">
         <div className="case-study-toolbar"><span className="case-study-toolbar-label" tabIndex={-1}><span className="case-toolbar-title">Catalogue of Creations</span><i aria-hidden="true"/><span className="case-toolbar-number">Exhibit {selected.numeral}</span></span><button type="button" className="case-close" onClick={close} aria-label="Close case study and return to gallery">Close exhibit <span aria-hidden="true">×</span></button></div>
         <ProjectCaseStudy project={selected}/>

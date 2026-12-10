@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
 import { ProjectCaseStudy } from "@/components/gallery/ProjectCaseStudy";
 import { Monogram } from "@/components/ui/Monogram";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map(project => ({ slug: project.slug }));
@@ -10,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{slug: string}> }): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return project ? {title: `${project.name} — The House of Basu`, description: project.overview} : {};
+  return project ? pageMetadata(`/projects/${project.slug}`, `${project.name} — The House of Basu`, project.overview, project.art) : {};
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{slug: string}> }) {

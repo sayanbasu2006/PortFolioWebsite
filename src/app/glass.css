@@ -1,0 +1,215 @@
+/* Smoked glass for palace controls and navigation. */
+:root {
+  --glass-ink: #fbebce;
+  --glass-rim: rgb(255 222 171 / 32%);
+  --glass-sheen: linear-gradient(165deg, rgb(255 238 216 / 13%), transparent 45%, rgb(215 173 126 / 6%));
+  --glass-shadow: inset 0 1px 0 rgb(255 246 228 / 24%), inset 0 -1px 0 rgb(244 198 129 / 9%), 0 8px 24px rgb(8 4 2 / 40%);
+}
+
+:is(.palace-header, .case-page-header, .case-study-toolbar, .reader-toolbar, .reader-controls),
+:is(.enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo) {
+  color: var(--glass-ink);
+  background: var(--glass-sheen), #241a13;
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.palace-header, .case-page-header, .case-study-toolbar, .reader-toolbar, .reader-controls) {
+    background: var(--glass-sheen), rgb(26 18 12 / 76%);
+    -webkit-backdrop-filter: blur(12px) saturate(112%);
+    backdrop-filter: blur(12px) saturate(112%);
+  }
+
+  :is(.enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back) {
+    background: var(--glass-sheen), rgb(38 24 14 / 67%);
+    -webkit-backdrop-filter: blur(7px) saturate(112%);
+    backdrop-filter: blur(7px) saturate(112%);
+  }
+}
+
+.palace-header {
+  top: 9px;
+  inset-inline: max(14px, calc((100% - 1380px) / 2));
+  height: 65px;
+  padding-inline: 15px 9px;
+  border-radius: 36px;
+}
+
+.palace-header .house-lockup .monogram {
+  width: 43px;
+  height: 43px;
+}
+
+.palace-chapter-nav {
+  gap: 3px;
+  padding: 2px;
+  border: 1px solid rgb(255 227 189 / 12%);
+  border-radius: 28px;
+  background: rgb(12 8 5 / 23%);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 20%);
+}
+
+.palace-chapter-nav a {
+  padding-inline: clamp(10px, 1.35vw, 20px);
+  border-radius: 24px;
+  color: #f1dfbe;
+}
+
+.chapter-nav-number {
+  color: #e0bd82;
+}
+
+:is(.enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo) {
+  border-radius: 100vmax;
+}
+
+.enter-button::before {
+  border: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 5px rgb(255 233 193 / 14%);
+}
+
+.entrance-top .text-button,
+.case-back {
+  padding-inline: 14px;
+  text-align: start;
+}
+
+.enter-button {
+  --glass-rim: rgb(255 222 171 / 54%);
+  --glass-sheen: linear-gradient(175deg, rgb(255 240 212 / 24%), transparent 58%, rgb(255 185 102 / 13%));
+}
+
+.chapter-passage .chapter-action {
+  max-width: 100%;
+  text-align: center;
+}
+
+.case-page-header {
+  margin: 9px max(12px, calc((100% - 1120px) / 2)) 0;
+  padding-block: 6px;
+  padding-inline: 8px 17px;
+  border-radius: 30px;
+}
+
+.exhibit-dialog {
+  border-radius: 23px;
+  border-color: var(--glass-rim);
+  box-shadow: var(--glass-shadow), 0 28px 90px #000b;
+}
+
+.case-study-toolbar {
+  border-width: 0 0 1px;
+}
+
+.reader-toolbar,
+.reader-controls {
+  border-radius: 24px;
+  padding-inline: 14px 5px;
+}
+
+.reader-controls {
+  padding-inline: 5px;
+}
+
+:is(.case-close, .reader-close, .reader-page-button) {
+  padding-inline: 11px;
+  border-radius: 100vmax;
+}
+
+:is(.chart-selectors button, .research-pipeline-steps button) {
+  border-radius: 12px;
+}
+
+.chart-selectors button {
+  background: linear-gradient(175deg, #fff2d873, #b38b4e21);
+  box-shadow: inset 0 1px 0 #fff8e584;
+}
+
+.chart-selectors button[aria-pressed=true] {
+  background: linear-gradient(175deg, #805c3e, #59402c);
+  border-color: #59402c;
+}
+
+:is(.palace-chapter-nav a, .enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo, .case-close, .reader-close, .reader-page-button) {
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, scale 180ms ease;
+}
+
+@media (hover: hover) {
+  :is(.enter-button:not(:disabled), .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo):hover {
+    background: var(--glass-sheen), #4a3324ed;
+    border-color: #e4bc81;
+    color: #fff6e5;
+    box-shadow: inset 0 1px 0 #fff1d86b, 0 8px 25px #1008047d;
+  }
+
+  :is(.palace-chapter-nav a, .case-close, .reader-close, .reader-page-button:not(:disabled)):hover {
+    background: linear-gradient(175deg, #fff2da27, #eac0890d);
+    color: #fff6e5;
+    box-shadow: inset 0 1px 0 #fff1d84a;
+  }
+}
+
+:is(.palace-chapter-nav a, .enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo, .case-close, .reader-close, .reader-page-button):focus-visible {
+  outline: 2px solid var(--candlelight);
+  outline-offset: -3px;
+}
+
+:is(.enter-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-close, .reader-close, .reader-page-button):active:not(:disabled) {
+  scale: .98;
+}
+
+@media (max-width: 760px) {
+  .palace-header {
+    top: 6px;
+    inset-inline: 8px;
+    height: 57px;
+    gap: 6px;
+    padding-inline: 8px 4px;
+    border-radius: 30px;
+  }
+
+  .palace-header .house-lockup .monogram {
+    width: 34px;
+    height: 34px;
+  }
+
+  .palace-chapter-nav {
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .palace-chapter-nav a {
+    padding-inline: clamp(3px, 1.6vw, 8px);
+  }
+
+  .case-study-toolbar {
+    padding-inline: 12px 7px;
+  }
+
+  .reader-toolbar {
+    padding-inline: 10px 4px;
+    gap: 5px;
+  }
+
+  :is(.reader-close, .reader-page-button) {
+    padding-inline: 6px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.palace-header, .case-page-header, .case-study-toolbar, .reader-toolbar, .reader-controls, .enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back),
+  :is(.book-dialog, .exhibit-dialog)::backdrop {
+    background: var(--glass-sheen), #241a13;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.palace-chapter-nav a, .enter-button, .entrance-top .text-button, .gallery-enter-link, .chapter-action, .explore-exhibit, .case-back, .case-full-page, .case-repo, .case-close, .reader-close, .reader-page-button) {
+    transition: none;
+    scale: none;
+  }
+}

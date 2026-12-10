@@ -1,0 +1,15 @@
+/* Keep native chapter links and the full manuscript available without scripts. */
+.entrance, .decree-guide, .paper-curl, .parchment-letter, .command-trigger, .palace-menu-toggle { display: none !important; }
+.palace-main[data-intro=true] { --entrance-distance: 0px; }
+.palace-main[data-intro=true]:not([data-art-ready]) .decree-architecture { background-image: url("/assets/architecture/palace-corridor.webp"); }
+.palace-main[data-intro=true]:not([data-art-ready]) :is(.gallery-threshold-image, .exhibit-image-wrap img) { display: block; }
+.decree-track { height: auto; }
+.decree-stage { position: relative; height: auto; min-height: unset; padding-bottom: 66px; }
+.decree-content { flex: none; }
+.paper-window { clip-path: none; overflow: visible; }
+.royal-scroll::before { transform: none; }
+.scroll-roller--lower { top: 100%; transform: translateY(-50%); }
+.palace-header--complete { position: relative; inset: 0; border-radius: 0; height: auto; padding: 10px 12px; flex-wrap: wrap; }
+.palace-header--complete .palace-chapter-nav {
+  display: flex; position: static; width: 100%; max-width: none; flex-wrap: wrap; margin: 0;
+}

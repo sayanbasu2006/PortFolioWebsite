@@ -3,12 +3,10 @@ export const identity = {
   house: "The House of Basu",
   motto: "Ingenium · Disciplina · Ambitio",
   mottoTranslation: "Intellect · Discipline · Ambition",
-  roles: "Engineer · Researcher · Competitive Programmer",
-  tagline: "Driven by curiosity. Defined by discipline.",
-  chronicle: "Royal Chronicle — MMXXVI",
+  roles: "CSE undergraduate · Developer · Researcher",
   introduction: [
-    "I am a Computer Science and Engineering undergraduate at SRM Institute of Science and Technology, passionate about building intelligent systems, scalable backend applications and meaningful research-driven solutions.",
-    "My interests lie at the intersection of software engineering, artificial intelligence, machine learning and algorithmic problem-solving.",
-    "I believe in continuously challenging my abilities, exploring the unknown and creating technology with purpose.",
+    "I am a Computer Science and Engineering undergraduate at SRM Institute of Science and Technology, with a focus on backend development and machine learning.",
+    "My work includes a cardiovascular risk research application, a coding contest management system and a simulated campus network.",
+    "I also practise competitive programming on LeetCode and Codeforces. This portfolio brings together my projects, technical studies and research.",
   ],
 } as const;

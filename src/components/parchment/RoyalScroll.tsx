@@ -85,10 +85,10 @@ export function RoyalScroll({ entranceEnabled, direct = false }: { entranceEnabl
       section.dataset.motion = mode;
       const paperOffset = paper.getBoundingClientRect().top - panel.getBoundingClientRect().top;
       initial = Math.min(full, mode === "flow" ? Math.max(195, window.innerHeight - paperOffset - 70) : 195);
-      distance = mode === "direct" ? 0 : mode === "flow" ? Math.max(1, full - initial) : Math.max(740, (full - initial) * 2.1);
+      distance = mode === "direct" ? 0 : mode === "flow" ? Math.max(1, full - initial) : Math.max(470, (full - initial) * 1.55);
       // Leave a short resting segment after the final reveal so the settled
       // scroll is visible before the sticky scene naturally exits.
-      section.style.setProperty("--scroll-distance", `${distance + (mode === "scroll" ? 140 : 0)}px`);
+      section.style.setProperty("--scroll-distance", `${distance + (mode === "scroll" ? 78 : 0)}px`);
       sectionStart = window.scrollY + section.getBoundingClientRect().top;
       entranceDistance = anchor.current?.offsetTop ?? 0;
       shown = target = readTarget();
@@ -119,7 +119,6 @@ export function RoyalScroll({ entranceEnabled, direct = false }: { entranceEnabl
       <div className="decree-label">
         <span className="chapter-index">I <span> / </span> MMXXVI</span>
         <h1 id="chapter-title" tabIndex={-1}>The Royal Decree</h1>
-        <span className="chapter-subtitle">An introduction to the house</span>
       </div>
       <div className="decree-content">
         <div className="royal-scroll" ref={scroll}>
